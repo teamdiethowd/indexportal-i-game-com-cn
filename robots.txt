@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://teamdiethowd.github.io/indexportal-i-game-com-cn/sitemap.xml
