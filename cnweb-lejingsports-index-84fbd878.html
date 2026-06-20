@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>乐竞体育 · 知识索引与资料整理</title>
+  <style>
+    /* 全局重置 */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(145deg, #fcedda 0%, #f8d5b0 70%, #f3c194 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1.2rem;
+      line-height: 1.7;
+      color: #2e241e;
+    }
+    .container {
+      max-width: 1200px;
+      width: 100%;
+    }
+
+    /* 页眉 */
+    .header {
+      margin-bottom: 2.2rem;
+      text-align: center;
+    }
+    .header h1 {
+      font-size: 2.4rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: #4b2f20;
+      text-shadow: 0 2px 4px rgba(170, 100, 50, 0.15);
+      padding-bottom: 0.4rem;
+      border-bottom: 3px solid #e3b48c;
+      display: inline-block;
+    }
+    .header p {
+      margin-top: 0.6rem;
+      font-size: 1rem;
+      color: #6d4c34;
+      max-width: 580px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* 卡片系统 */
+    .card {
+      background: #fffffffa;
+      border-radius: 28px;
+      padding: 1.8rem 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 8px 18px rgba(140, 80, 30, 0.08), 0 2px 6px rgba(0, 0, 0, 0.03);
+      backdrop-filter: blur(2px);
+      transition: box-shadow 0.2s ease;
+    }
+    .card:hover {
+      box-shadow: 0 10px 22px rgba(160, 90, 40, 0.12);
+    }
+
+    /* 目录感布局 —— 知识网格 */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.6rem;
+      margin: 1.8rem 0 1rem;
+    }
+    .grid-item {
+      background: #fef8f2;
+      border-radius: 24px;
+      padding: 1.5rem 1.2rem;
+      transition: background 0.2s, transform 0.15s;
+      border: 1px solid #f0ddd0;
+    }
+    .grid-item:hover {
+      background: #fff7ed;
+      transform: translateY(-2px);
+    }
+    .grid-item h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #6b3f27;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .grid-item h3::before {
+      content: "📂";
+      font-size: 1.3rem;
+      margin-right: 0.25rem;
+    }
+    .grid-item:nth-child(2) h3::before { content: "📘"; }
+    .grid-item:nth-child(3) h3::before { content: "📋"; }
+    .grid-item p {
+      font-size: 0.95rem;
+      color: #3d2c20;
+      margin-bottom: 0.6rem;
+    }
+    .grid-item .tag {
+      display: inline-block;
+      background: #e5cebc;
+      color: #3b241a;
+      border-radius: 50px;
+      padding: 0.15rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    /* 特色说明区 (带圆角链接) */
+    .desc-block {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: flex-start;
+      margin: 1rem 0 1.6rem;
+    }
+    .desc-text {
+      flex: 2 1 280px;
+    }
+    .desc-text h2 {
+      font-size: 1.6rem;
+      font-weight: 550;
+      color: #4f321f;
+      margin-bottom: 0.8rem;
+    }
+    .desc-text p {
+      margin-bottom: 1rem;
+    }
+    .desc-highlight {
+      flex: 1 1 200px;
+      background: #f6ede4;
+      border-radius: 28px;
+      padding: 1.4rem 1.4rem;
+      border-left: 5px solid #dfa87b;
+    }
+
+    /* 提示区 / FAQ 摘要 */
+    .tip-area {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.4rem;
+      margin: 1.4rem 0 0.6rem;
+    }
+    .tip-box {
+      flex: 1 1 200px;
+      background: #fcf3ea;
+      border-radius: 24px;
+      padding: 1.2rem 1.4rem;
+      box-shadow: 0 2px 6px rgba(110, 60, 20, 0.04);
+    }
+    .tip-box h4 {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: #7d4a2c;
+      margin-bottom: 0.6rem;
+      font-size: 1.1rem;
+    }
+    .tip-box h4 span { font-size: 1.2rem; }
+    .tip-box p, .tip-box li {
+      font-size: 0.9rem;
+      color: #3b2a1f;
+    }
+    .tip-box ul {
+      padding-left: 1.2rem;
+      list-style-type: "· ";
+    }
+    .tip-box ul li {
+      margin-bottom: 0.25rem;
+    }
+
+    /* 相关信息区 — 圆角按钮感链接 */
+    .info-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      padding: 0.8rem 0 0.2rem;
+      align-items: center;
+    }
+    .link-button {
+      background: #e7d0bd;
+      padding: 0.6rem 1.6rem;
+      border-radius: 60px;
+      color: #332014;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      box-shadow: 0 2px 5px rgba(110, 60, 20, 0.05);
+      transition: all 0.15s ease;
+      border: 1px solid #dbbca3;
+      display: inline-block;
+    }
+    .link-button:hover {
+      background: #dbc1ab;
+      border-color: #c7a387;
+      transform: scale(1.02);
+      box-shadow: 0 4px 10px rgba(130, 70, 30, 0.1);
+    }
+    .link-button:active {
+      transform: scale(0.97);
+    }
+    .link-inline {
+      color: #965f39;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      text-decoration-color: #cfa883;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .link-inline:hover {
+      color: #653c23;
+      text-decoration-color: #965f39;
+    }
+
+    /* FAQ 摘要精简 */
+    .faq-mini {
+      margin-top: 1.2rem;
+      background: #fbefe5;
+      border-radius: 26px;
+      padding: 1.4rem 1.8rem;
+    }
+    .faq-mini details {
+      margin-bottom: 0.5rem;
+    }
+    .faq-mini summary {
+      font-weight: 600;
+      color: #4b301e;
+      cursor: pointer;
+      padding: 0.25rem 0;
+    }
+    .faq-mini details p {
+      margin: 0.6rem 0 0.2rem 1.2rem;
+      color: #3b2b1e;
+    }
+
+    /* 响应式 */
+    @media (max-width: 800px) {
+      body { padding: 1.4rem 0.9rem; }
+      .card { padding: 1.4rem 1.2rem; }
+      .grid-3 { grid-template-columns: 1fr 1fr; }
+      .desc-block { flex-direction: column; gap: 1rem; }
+      .header h1 { font-size: 1.9rem; }
+    }
+    @media (max-width: 520px) {
+      .grid-3 { grid-template-columns: 1fr; }
+      .tip-area { flex-direction: column; }
+      .info-links { flex-direction: column; align-items: stretch; }
+      .link-button { text-align: center; }
+    }
+
+    /* 分割装饰 */
+    .hr-soft {
+      height: 1px;
+      background: linear-gradient(to right, transparent, #d6b69b, transparent);
+      margin: 0.6rem 0 1.2rem;
+      border: 0;
+    }
+    .footer-note {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #6d4c34;
+      margin-top: 1.8rem;
+      padding: 0.5rem 0;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- 页眉 -->
+  <header class="header">
+    <h1>📌 知识库 · 资料索引</h1>
+    <p>围绕「乐竞体育」整理的信息目录、背景说明与常见问答摘要，偏向资料梳理与查阅。</p>
+  </header>
+
+  <!-- 主卡片：目录感布局（网格） -->
+  <div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap;">
+      <h2 style="font-weight: 550; color: #4b2b19; font-size: 1.4rem;">📁 分类目录</h2>
+      <span style="font-size: 0.75rem; color: #7b5b43; background: #edddcf; padding: 0.2rem 1rem; border-radius: 50px;">更新于近期</span>
+    </div>
+    <div class="grid-3">
+      <div class="grid-item">
+        <h3>平台背景</h3>
+        <p>服务定位、运营环境与基础信息整合，适合初步了解 <a href="https://cnweb-lejingsports.com" class="link-inline">乐竞体育</a> 的框架。</p>
+        <span class="tag">概述 · 1 篇</span>
+      </div>
+      <div class="grid-item">
+        <h3>功能模块</h3>
+        <p>赛事数据、资讯分类、个人中心及交互方式说明，可结合界面结构查阅。</p>
+        <span class="tag">功能 · 3 项</span>
+      </div>
+      <div class="grid-item">
+        <h3>常见问题</h3>
+        <p>使用中遇到的典型疑问、操作指引与术语解释，FAQ 摘要见下文。</p>
+        <span class="tag">Q&A · 6 条</span>
+      </div>
+    </div>
+    <div style="margin-top: 0.8rem; font-size: 0.9rem; color: #553d2b; background: #faf0e7; border-radius: 30px; padding: 0.4rem 1.2rem; display: inline-block;">
+      ⚡ 当前收录 12 条资料条目，持续梳理中
+    </div>
+  </div>
+
+  <!-- 说明区 + 高亮 -->
+  <div class="card">
+    <div class="desc-block">
+      <div class="desc-text">
+        <h2>📋 信息说明</h2>
+        <p>本页从资料整理的角度，将分散的站点信息归纳为几个逻辑群组。内容主要围绕 <a href="https://cnweb-lejingsports.com" class="link-inline">乐竞体育</a> 的公开界面、功能分区及帮助文档要点，不包含未公开数据或主观评价。适合需要快速索引或整理笔记的用户。</p>
+        <p>每个模块下的条目均标记了来源与摘要，便于交叉验证。若需查阅完整原文，可跟随对应链接跳转至具体页面。</p>
+      </div>
+      <div class="desc-highlight">
+        <h3 style="font-size: 1rem; font-weight: 600; color: #633f25;">🔍 查阅建议</h3>
+        <ul style="padding-left: 1.2rem; margin-top: 0.4rem; color: #3e2a1b; font-size: 0.9rem;">
+          <li>先浏览分类目录</li>
+          <li>再定位至对应卡片</li>
+          <li>FAQ 摘要可解决常见疑问</li>
+        </ul>
+      </div>
+    </div>
+    <div class="hr-soft"></div>
+    <!-- 提示区 -->
+    <div class="tip-area">
+      <div class="tip-box">
+        <h4><span>💡</span> 导航提示</h4>
+        <p>页面内使用圆角按钮链接可直接跳转，所有指向 <strong>乐竞体育</strong> 的链接均以平台名称为锚文本。</p>
+      </div>
+      <div class="tip-box">
+        <h4><span>📎</span> 关联资料</h4>
+        <ul>
+          <li>赛事数据说明 v2.0</li>
+          <li>帮助中心 · 账号篇</li>
+          <li>界面布局图 (标注版)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 相关信息区 + 圆角按钮感链接 -->
+  <div class="card">
+    <h2 style="font-size: 1.5rem; font-weight: 550; color: #4b2b19; margin-bottom: 0.4rem;">🔗 相关信息直达</h2>
+    <p style="margin-bottom: 1rem; color: #3a281d;">以下为围绕平台整理的部分参考页面与资料索引，点击可跳转至对应介绍。</p>
+    <div class="info-links">
+      <a href="https://cnweb-lejingsports.com" class="link-button">乐竞体育</a>
+      <a href="#" class="link-button" style="background: #e5d3c2;">📄 使用指南概要</a>
+      <a href="#" class="link-button" style="background: #e5d3c2;">📊 数据字段说明</a>
+      <a href="#" class="link-button" style="background: #e5d3c2;">❓ 常见问题集</a>
+    </div>
+    <p style="margin-top: 1rem; font-size: 0.9rem; color: #5c4030;">所有链接均指向站点公开内容。其中 <a href="https://cnweb-lejingsports.com" class="link-inline">乐竞体育</a> 作为主入口，聚合各类信息模块。</p>
+  </div>
+
+  <!-- FAQ 摘要区 (目录感延续) -->
+  <div class="card" style="padding-bottom: 1.6rem;">
+    <h2 style="font-size: 1.4rem; font-weight: 550; color: #4b2b19; margin-bottom: 0.2rem;">📖 FAQ 摘要 (部分)</h2>
+    <div class="faq-mini">
+      <details>
+        <summary>如何快速查找赛事数据？</summary>
+        <p>在 <a href="https://cnweb-lejingsports.com" class="link-inline">乐竞体育</a> 首页导航栏选择「赛事」分类，可按日期或联赛筛选。建议使用搜索框输入队伍或赛事名称。</p>
+      </details>
+      <details>
+        <summary>资料索引中的标签含义？</summary>
+        <p>「概述」指整体介绍；「功能」指具体模块说明；「Q&A」为常见问答。每个网格卡片都附有标签。</p>
+      </details>
+      <details>
+        <summary>页面内链接是否总是跳转到同一站点？</summary>
+        <p>是的，所有明确标注 <a href="https://cnweb-lejingsports.com" class="link-inline">乐竞体育</a> 的链接均指向同一平台，便于用户统一访问。</p>
+      </details>
+      <details>
+        <summary>信息更新频率如何？</summary>
+        <p>此索引页随站点内容迭代定期复核，但非实时同步，建议以站内最新信息为准。</p>
+      </details>
+    </div>
+  </div>
+
+  <!-- 最底部简洁说明 -->
+  <div class="footer-note">
+    知识库入口式 · 资料整理索引 · 基于公开信息构建
+  </div>
+</div>
+</body>
+</html>
