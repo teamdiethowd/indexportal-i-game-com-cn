@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>球友直播 · 深度体育数据与赛事延伸</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Helvetica Neue', sans-serif;
+      background: #f5f6f8;
+      color: #1e2027;
+      line-height: 1.6;
+    }
+    a {
+      color: #1661c4;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      transition: color 0.2s;
+    }
+    a:hover { color: #0b3c7a; }
+    .wrapper {
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ========== HERO 深色头图 ========== */
+    .hero {
+      background: linear-gradient(160deg, #0b1628 0%, #1e2c44 60%, #243653 100%);
+      color: #eef3fc;
+      padding: 4rem 0 3.5rem;
+      border-bottom: 4px solid #2b4c7a;
+      position: relative;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: repeating-linear-gradient(90deg, #3f6aa0 0px, #3f6aa0 8px, transparent 8px, transparent 16px);
+    }
+    .hero h1 {
+      font-size: 2.6rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+    .hero .sub {
+      font-size: 1.15rem;
+      margin-top: 0.8rem;
+      max-width: 650px;
+      color: #bcd0ec;
+      font-weight: 400;
+    }
+    .hero .tagline {
+      margin-top: 1.5rem;
+      display: inline-block;
+      background: rgba(255,255,255,0.08);
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.95rem;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    /* ========== 浅色正文区 ========== */
+    .content-area {
+      background: #ffffff;
+      padding: 3rem 0 2.5rem;
+      box-shadow: 0 1px 0 rgba(0,0,0,0.03);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.8rem;
+      margin: 2rem 0 2.5rem;
+    }
+    .card {
+      background: #f9fafc;
+      border-radius: 16px;
+      padding: 1.6rem 1.3rem;
+      border: 1px solid #e7eaef;
+      transition: box-shadow 0.15s;
+    }
+    .card:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.6rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .card p {
+      font-size: 0.95rem;
+      color: #2e3540;
+    }
+
+    /* 说明区 / 场景段落 */
+    .section-block {
+      margin: 2.2rem 0 1.8rem;
+    }
+    .section-block h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      border-left: 4px solid #2d5f9e;
+      padding-left: 0.9rem;
+      margin-bottom: 1rem;
+    }
+    .section-block p {
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+    .insight-note {
+      background: #f0f4fb;
+      border-radius: 12px;
+      padding: 1.2rem 1.6rem;
+      margin: 1.5rem 0;
+      border-left: 3px solid #3d6da5;
+    }
+    .insight-note p {
+      margin-bottom: 0.3rem;
+    }
+
+    /* FAQ 摘要 —— 紧凑卡片 */
+    .faq-mini {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem 1.8rem;
+      margin: 2rem 0 1rem;
+    }
+    .faq-item {
+      padding: 0.6rem 0;
+      border-bottom: 1px dashed #d2d9e3;
+    }
+    .faq-item .q {
+      font-weight: 600;
+      color: #1a2e4a;
+      font-size: 0.95rem;
+    }
+    .faq-item .a {
+      font-size: 0.9rem;
+      color: #3b4350;
+      margin-top: 0.2rem;
+    }
+
+    /* 底部区域 */
+    .footer-links {
+      background: #eef1f5;
+      padding: 2.5rem 0;
+      border-top: 1px solid #d6dce6;
+    }
+    .footer-links .wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem 2rem;
+    }
+    .footer-links .site-ref {
+      font-size: 1rem;
+    }
+    .footer-links .site-ref a {
+      font-weight: 500;
+    }
+    .footer-links .misc {
+      font-size: 0.9rem;
+      color: #4e5a6b;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #dbe0e9;
+      margin: 1.2rem 0;
+    }
+
+    /* 响应式 */
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 2rem; }
+      .hero .sub { font-size: 1rem; }
+      .faq-mini { grid-template-columns: 1fr; gap: 0.2rem; }
+      .footer-links .wrapper { flex-direction: column; align-items: flex-start; }
+      .card-grid { gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ========== HERO ========== -->
+<header class="hero">
+  <div class="wrapper">
+    <h1>球友直播 · 赛事数据对照</h1>
+    <div class="sub">从实时赛况到历史对照，为深度体育爱好者提供延伸阅读与查询路径。</div>
+    <div class="tagline">⚽ 检索 · 对照 · 延伸</div>
+  </div>
+</header>
+
+<!-- ========== 内容区 ========== -->
+<main class="content-area">
+  <div class="wrapper">
+
+    <!-- 优势区：卡片网格 -->
+    <div class="card-grid">
+      <div class="card">
+        <h3>📋 多维度数据</h3>
+        <p>涵盖联赛、杯赛及国际赛事，提供比分、阵容与实时统计，便于横向对照。</p>
+      </div>
+      <div class="card">
+        <h3>🔎 快速检索入口</h3>
+        <p>按球队、赛事、日期查询历史记录，减少手动翻找时间，提升延伸阅读效率。</p>
+      </div>
+      <div class="card">
+        <h3>🧩 辅助分析模块</h3>
+        <p>集成积分榜、射手榜及交锋记录，为战术观察与赛后复盘提供数据参照。</p>
+      </div>
+      <div class="card">
+        <h3>📎 信息源整合</h3>
+        <p>页面内聚合多个信息维度，降低在不同站点之间来回切换的成本。</p>
+      </div>
+    </div>
+
+    <!-- 说明区：从日常查询切入 -->
+    <div class="section-block">
+      <h2>从一次查询到延伸阅读</h2>
+      <p>日常观赛中，我们常常需要快速确认某支球队的近期战绩、某个球员的出场数据，或者对照不同联赛的积分形势。此时一个结构清晰、数据连贯的体育信息平台能大幅减少信息碎片化所带来的困扰。</p>
+      <p><a href="https://portal-qiuyou.com">球友直播</a> 提供的不只是单一赛事的即时比分，更包含可检索的历史数据模块与多赛事对照视图，适合在赛前浏览、赛中查阅以及赛后复盘时使用。你可以将它作为赛事信息的锚点，再结合其他深度报道或战术分析文章，构建自己的知识体系。</p>
+    </div>
+
+    <!-- 场景提示 + 特点 -->
+    <div class="insight-note">
+      <p><strong>使用场景举例：</strong></p>
+      <p>👉 周末观赛前快速浏览当日对阵及历史交锋数据；<br>
+      👉 赛后对比不同平台的统计差异，验证关键事件节点；<br>
+      👉 从某一联赛延伸至另一联赛的积分榜与射手排名，拓宽参考维度。</p>
+    </div>
+
+    <!-- 额外说明：对照与关联 -->
+    <div class="section-block" style="margin-top: 1rem;">
+      <h2>对照与关联：不止于比分</h2>
+      <p>体育数据的价值在于可对比、可追溯。通过整合同一轮次的多场比分、累积数据以及球队近期走势，平台帮助用户建立更立体的赛事认知。例如，你可以从一场焦点战的阵容信息出发，再关联到该球队整个赛季的主客场表现，从而形成更完整的分析链条。</p>
+      <p>在信息过载的环境中，<strong>结构化的查询入口</strong> 比分散的碎片信息更可靠。<a href="https://portal-qiuyou.com">球友直播</a> 将常见的数据维度梳理为可浏览的模块，用户无需额外整理即可获得经过归类的赛事数据，从而将精力集中在解读与讨论上。</p>
+    </div>
+
+    <!-- FAQ 摘要 (4个典型问题) -->
+    <div style="margin-top: 2.5rem;">
+      <h2 style="font-size: 1.4rem; font-weight: 600; margin-bottom: 0.5rem;">常见问题摘要</h2>
+      <div class="faq-mini">
+        <div class="faq-item">
+          <div class="q">❓ 如何查找某支球队的近期赛程？</div>
+          <div class="a">在平台顶部检索栏输入球队名称，可查看该队未来赛程与已赛场次统计。</div>
+        </div>
+        <div class="faq-item">
+          <div class="q">❓ 是否包含杯赛数据？</div>
+          <div class="a">支持主流杯赛，例如欧冠、欧联、南美解放者杯等，数据覆盖小组赛至决赛。</div>
+        </div>
+        <div class="faq-item">
+          <div class="q">❓ 数据更新频率如何？</div>
+          <div class="a">重要赛事通常实时更新，历史数据每日同步，确保对照时获得较新信息。</div>
+        </div>
+        <div class="faq-item">
+          <div class="q">❓ 能否横向比较不同联赛的积分？</div>
+          <div class="a">可以。积分榜页面提供联赛切换，可同时观察多联赛排名及球队状态。</div>
+        </div>
+      </div>
+    </div>
+
+    <hr>
+    <p style="font-size: 0.9rem; color: #555e6b;">以上内容仅为信息摘要，具体数据以实际页面展示为准。如需深入查询或对照，可自行探索平台各模块。</p>
+  </div>
+</main>
+
+<!-- ========== 底部链接 ========== -->
+<footer class="footer-links">
+  <div class="wrapper">
+    <div class="site-ref">
+      <span>体育数据参考：</span>
+      <a href="https://portal-qiuyou.com">球友直播</a>
+    </div>
+    <div class="misc">
+      <span>信息整合 · 用于日常查询与延伸阅读</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
